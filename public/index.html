@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>STL Studio Premium</title>
+  <style>
+    :root {
+      --bg-primary: #0a0e1a;
+      --bg-secondary: #0f172a;
+      --bg-tertiary: #1a2332;
+      --border: #2a3f5f;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent-blue: #3b82f6;
+      --accent-cyan: #06b6d4;
+      --accent-purple: #8b5cf6;
+      --accent-pink: #ec4899;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    }
+    
+    * { box-sizing: border-box; }
+    
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    .bg-pattern {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, #3b82f610 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, #8b5cf610 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, #06b6d408 0%, transparent 50%);
+      z-index: -1;
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 24px;
+      min-height: 100vh;
+    }
+    
+    .header {
+      grid-column: 1 / -1;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    
+    .header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.02em;
+    }
+    
+    .header p {
+      margin: 8px 0 0;
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+    
+    .panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+      box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    
+    .panel-title {
+      margin: 0 0 20px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .panel-title::before {
+      content: '';
+      width: 4px;
+      height: 24px;
+      background: var(--gradient-1);
+      border-radius: 2px;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    input, select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+    
+    input:focus, select:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      transform: translateY(-1px);
+    }
+    
+    .color-input-wrapper {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    
+    .color-input {
+      width: 60px;
+      height: 44px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      background: transparent;
+    }
+    
+    .color-hex {
+      flex: 1;
+    }
+    
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+    
+    .section-divider {
+      margin: 24px 0;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      position: relative;
+    }
+    
+    .section-divider h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .btn:hover::before {
+      left: 100%;
+    }
+    
+    .btn-primary {
+      background: var(--gradient-1);
+      color: white;
+      box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 30px rgba(102, 126, 234, 0.6);
+    }
+    
+    .btn-secondary {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 2px solid var(--border);
+    }
+    
+    .btn-secondary:hover {
+      background: var(--border);
+      transform: translateY(-1px);
+    }
+    
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    
+    .btn-group .btn {
+      min-height: 42px;
+    }
+    
+    .preview-container {
+      position: sticky;
+      top: 20px;
+    }
+    
+    .preview-viewport {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      min-height: 500px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    
+    .preview-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    
+    .view-btn {
+      padding: 8px 16px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    
+    .view-btn:hover {
+      background: var(--accent-blue);
+      color: white;
+      transform: translateY(-1px);
+    }
+    
+    .view-btn.active {
+      background: var(--accent-blue);
+      color: white;
+    }
+    
+    .preview-img {
+      width: 100%;
+      height: 400px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1a2332 0%, #0f172a 100%);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .preview-3d {
+      width: 100%;
+      height: 420px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1a2332 0%, #0f172a 100%);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    .preview-3d canvas {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+
+    .preview-3d-overlay {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(10, 14, 26, 0.65);
+      border: 1px solid rgba(42, 63, 95, 0.7);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      backdrop-filter: blur(6px);
+      user-select: none;
+      pointer-events: none;
+    }
+    
+    .preview-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+    }
+    
+    .info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    
+    .info-label {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .info-value {
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    
+    .error {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+    }
+
+    .subpanel {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .module-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .module-chip {
+      border: 1px solid var(--border);
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .module-chip strong {
+      display: block;
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      margin-bottom: 3px;
+    }
+
+    .module-chip span {
+      font-size: 0.78rem;
+    }
+
+    .module-chip:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-1px);
+    }
+
+    .module-chip.active {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.15);
+      background: linear-gradient(135deg, #122238 0%, #13293f 100%);
+    }
+
+    .module-pane[hidden] {
+      display: none !important;
+    }
+
+    .hint {
+      margin-top: 6px;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+    }
+
+    .examples-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+    }
+
+    .thumb-wrap {
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      background: rgba(26, 35, 50, 0.45);
+    }
+
+    .thumb-preview {
+      width: 100%;
+      max-height: 190px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1a2332 0%, #0f172a 100%);
+      border: 1px solid rgba(42, 63, 95, 0.7);
+    }
+
+    .thumb-meta {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+    }
+    
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid var(--border);
+      border-top: 3px solid var(--accent-blue);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    @media (max-width: 1200px) {
+      .container {
+        max-width: 100%;
+        padding: 16px;
+        gap: 20px;
+      }
+    }
+    
+    @media (max-width: 968px) {
+      .container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .preview-container {
+        position: relative;
+        top: 0;
+        order: 2;
+      }
+      
+      .header h1 {
+        font-size: 2rem;
+      }
+      
+      .preview-img {
+        height: 300px;
+      }
+    }
+    
+    @media (max-width: 640px) {
+      .container {
+        padding: 12px;
+        gap: 16px;
+      }
+      
+      .panel {
+        padding: 16px;
+      }
+      
+      .header h1 {
+        font-size: 1.5rem;
+      }
+      
+      .header p {
+        font-size: 0.9rem;
+      }
+      
+      .grid-2, .grid-3, .btn-group {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      
+      .preview-controls {
+        justify-content: center;
+      }
+      
+      .view-btn {
+        font-size: 0.75rem;
+        padding: 6px 12px;
+      }
+      
+      .preview-img {
+        height: 250px;
+      }
+      
+      .preview-info {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .container {
+        padding: 8px;
+      }
+      
+      .panel {
+        padding: 12px;
+      }
+      
+      .header h1 {
+        font-size: 1.3rem;
+      }
+      
+      .form-group {
+        margin-bottom: 16px;
+      }
+      
+      .btn {
+        padding: 10px 16px;
+        font-size: 0.9rem;
+      }
+      
+      .preview-img {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-pattern"></div>
+  
+  <div class="container">
+    <header class="header">
+      <h1>STL Studio Premium</h1>
+      <p>Criação profissional de modelos 3D para impressão</p>
+    </header>
+
+    <form id="form" class="panel">
+      <h2 class="panel-title">Configuração do Modelo</h2>
+      <div class="module-switch" role="tablist" aria-label="Módulos de criação">
+        <button type="button" class="module-chip active" id="chipClassic" data-module="classic">
+          <strong>Modelos Prontos</strong>
+          <span>Nome + parâmetros do template</span>
+        </button>
+        <button type="button" class="module-chip" id="chipImage" data-module="image">
+          <strong>Imagem → STL</strong>
+          <span>Upload e geração conceitual/2D</span>
+        </button>
+      </div>
+
+      <div id="moduleClassicPane" class="module-pane">
+
+      <div class="form-group">
+        <label for="modelo">Modelo</label>
+        <select id="modelo" name="modelo" required></select>
+      </div>
+
+      <div class="form-group">
+        <label for="nome">Nome Personalizado</label>
+        <input id="nome" name="nome" maxlength="24" autocomplete="off" placeholder="Digite seu nome" required />
+      </div>
+
+      <div class="form-group">
+        <label for="fonte_geral">Fonte Principal</label>
+        <select id="fonte_geral" name="fonte_geral">
+          <option value="Arial" selected>Arial (padrão)</option>
+          <option value="Segoe UI">Segoe UI</option>
+          <option value="Times New Roman">Times New Roman</option>
+          <option value="__custom__">Personalizada (Google Fonts / instalada)</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="fonteCustomWrap" hidden>
+        <label for="fonte_custom">Fonte personalizada (nome da família)</label>
+        <input id="fonte_custom" name="fonte_custom" placeholder="Ex.: Montserrat, Poppins, Bebas Neue" />
+      </div>
+
+      <div class="form-group" id="googleFontWrap" hidden>
+        <label for="google_font_code">Google Fonts (cole o código)</label>
+        <input id="google_font_code" name="google_font_code" placeholder="Cole o <link> ou @import do Google Fonts" />
+      </div>
+
+      <div id="decorativeFields" hidden>
+        <div class="section-divider">
+          <h3>Configurações Avançadas</h3>
+        </div>
+        
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="letra">Letra Inicial</label>
+            <input id="letra" name="letra" maxlength="1" value="L" />
+          </div>
+          <div class="form-group">
+            <label for="tema">Tema Decorativo</label>
+            <select id="tema" name="tema">
+              <option value="estrelas">✨ Estrelas</option>
+              <option value="nuvens">☁️ Nuvens</option>
+              <option value="brilho">💎 Brilho</option>
+              <option value="dinossauro">🦕 Dinossauro</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="tamanho_geral">Tamanho (mm)</label>
+            <input id="tamanho_geral" type="number" min="50" max="160" step="1" value="75" />
+          </div>
+          <div class="form-group">
+            <label for="espessura_base">Espessura (mm)</label>
+            <input id="espessura_base" type="number" min="3" max="12" step="0.5" value="6" />
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="profundidade_relevo">Profundidade do Relevo (mm)</label>
+          <input id="profundidade_relevo" type="number" min="0.6" max="3.5" step="0.1" value="1.2" />
+        </div>
+        
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="pos_nome_x">Posição X do Nome</label>
+            <input id="pos_nome_x" type="number" min="-40" max="40" step="1" value="0" />
+          </div>
+          <div class="form-group">
+            <label for="pos_nome_y">Posição Y do Nome</label>
+            <input id="pos_nome_y" type="number" min="-40" max="40" step="1" value="0" />
+          </div>
+        </div>
+        
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="fonte_letra">Fonte da Letra</label>
+            <select id="fonte_letra">
+              <option value="Arial" selected>Arial</option>
+              <option value="Segoe UI">Segoe UI</option>
+              <option value="Times New Roman">Times New Roman</option>
+              <option value="__custom__">Personalizada</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fonte_nome">Fonte do Nome</label>
+            <select id="fonte_nome">
+              <option value="Arial" selected>Arial</option>
+              <option value="Segoe UI">Segoe UI</option>
+              <option value="Times New Roman">Times New Roman</option>
+              <option value="__custom__">Personalizada</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-secondary" type="button" id="btnPreview">
+          <span id="previewText">🔄 Atualizar Preview</span>
+        </button>
+        <button class="btn btn-primary" type="submit" id="btnDownload">
+          <span id="downloadText">⬇️ Baixar STL</span>
+        </button>
+      </div>
+      </div>
+      
+      <div id="erro" class="error" hidden></div>
+
+      <div class="subpanel module-pane" id="moduleImagePane" hidden>
+        <h3 style="margin:0 0 12px;">Módulo Imagem → STL</h3>
+        <p class="hint">Importe png/jpg/webp para gerar modelo 2D conceitual, ou use seu próprio SVG 2D.</p>
+
+        <div class="form-group">
+          <label for="img_mode">Modo</label>
+          <select id="img_mode">
+            <option value="conceptual_2d" selected>Gerar 2D conceitual (IA assistida)</option>
+            <option value="own2d">Usar meu próprio modelo 2D (SVG)</option>
+          </select>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="usar_ia">Processamento por IA</label>
+            <select id="usar_ia">
+              <option value="true" selected>Ativado</option>
+              <option value="false">Desativado</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="ia_modelo">Modelo IA</label>
+            <select id="ia_modelo">
+              <option value="briaai/RMBG-1.4" selected>RMBG (limpa fundo)</option>
+              <option value="skytnt/anime-seg">AnimeSeg (segmentação)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="img_style">Tipo de Personalização</label>
+          <select id="img_style">
+            <option value="bauble_elf" selected>Bauble Elf</option>
+            <option value="snowflake">Snowflake</option>
+            <option value="fantasy_badge">Fantasy Badge</option>
+            <option value="none">Sem estilo adicional</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="img_file">Arquivo de entrada</label>
+          <input id="img_file" type="file" accept=".png,.jpg,.jpeg,.webp,.svg,image/png,image/jpeg,image/webp,image/svg+xml" />
+          <div class="hint">No modo conceitual use png/jpg/webp. No modo own2d use SVG.</div>
+          <div class="thumb-wrap" id="thumbWrap" hidden>
+            <img id="thumbPreview" class="thumb-preview" alt="Miniatura da imagem enviada" />
+            <div id="thumbMeta" class="thumb-meta"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="img_width_mm">Largura (mm)</label>
+            <input id="img_width_mm" type="number" min="25" max="140" step="1" value="60" />
+          </div>
+          <div class="form-group">
+            <label for="img_depth_mm">Profundidade relevo (mm)</label>
+            <input id="img_depth_mm" type="number" min="0.8" max="8" step="0.1" value="2.4" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="img_base_mm">Espessura base (mm)</label>
+            <input id="img_base_mm" type="number" min="1" max="6" step="0.1" value="2.0" />
+          </div>
+          <div class="form-group">
+            <label for="img_scale_xy">Escala XY</label>
+            <input id="img_scale_xy" type="number" min="0.2" max="3.5" step="0.05" value="1.0" />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="img_pos_x">Posição X</label>
+            <input id="img_pos_x" type="number" min="-80" max="80" step="1" value="0" />
+          </div>
+          <div class="form-group">
+            <label for="img_pos_y">Posição Y</label>
+            <input id="img_pos_y" type="number" min="-80" max="80" step="1" value="0" />
+          </div>
+          <div class="form-group">
+            <label for="img_rot_z">Rotação Z</label>
+            <input id="img_rot_z" type="number" min="-180" max="180" step="1" value="0" />
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-secondary" type="button" id="btnImagePreview">🧪 Preview módulo imagem</button>
+          <button class="btn btn-primary" type="button" id="btnImageDownload">⬇️ Baixar STL (imagem)</button>
+        </div>
+
+        <ul id="imageExamples" class="examples-list"></ul>
+      </div>
+    </form>
+
+    <div class="preview-container">
+      <div class="preview-viewport">
+        <h2 class="panel-title">Preview 3D</h2>
+
+        <div id="preview3d" class="preview-3d" aria-label="Preview 3D do modelo">
+          <div class="preview-3d-overlay">
+            Arraste para girar • Scroll para zoom
+          </div>
+        </div>
+        
+        <div class="preview-info">
+          <div class="info-item">
+            <span class="info-label">Modelo:</span>
+            <span class="info-value" id="modelMeta">-</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Fonte:</span>
+            <span class="info-value" id="fontMeta">-</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.164.1/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.164.1/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script>
+    // Elementos DOM
+    const form = document.getElementById('form');
+    const modeloSelect = document.getElementById('modelo');
+    const nomeInput = document.getElementById('nome');
+    const fonteGeralSelect = document.getElementById('fonte_geral');
+    const fonteLetraSelect = document.getElementById('fonte_letra');
+    const fonteNomeSelect = document.getElementById('fonte_nome');
+    const fonteCustomWrap = document.getElementById('fonteCustomWrap');
+    const fonteCustomInput = document.getElementById('fonte_custom');
+    const googleFontWrap = document.getElementById('googleFontWrap');
+    const googleFontCodeInput = document.getElementById('google_font_code');
+    const decorativeFields = document.getElementById('decorativeFields');
+    const btnPreview = document.getElementById('btnPreview');
+    const btnDownload = document.getElementById('btnDownload');
+    const erro = document.getElementById('erro');
+    const preview3d = document.getElementById('preview3d');
+    const modelMeta = document.getElementById('modelMeta');
+    const fontMeta = document.getElementById('fontMeta');
+    const previewText = document.getElementById('previewText');
+    const downloadText = document.getElementById('downloadText');
+    const imgMode = document.getElementById('img_mode');
+    const usarIa = document.getElementById('usar_ia');
+    const iaModelo = document.getElementById('ia_modelo');
+    const imgStyle = document.getElementById('img_style');
+    const imgFile = document.getElementById('img_file');
+    const imgWidth = document.getElementById('img_width_mm');
+    const imgDepth = document.getElementById('img_depth_mm');
+    const imgBase = document.getElementById('img_base_mm');
+    const imgScale = document.getElementById('img_scale_xy');
+    const imgPosX = document.getElementById('img_pos_x');
+    const imgPosY = document.getElementById('img_pos_y');
+    const imgRotZ = document.getElementById('img_rot_z');
+    const btnImagePreview = document.getElementById('btnImagePreview');
+    const btnImageDownload = document.getElementById('btnImageDownload');
+    const imageExamples = document.getElementById('imageExamples');
+    const thumbWrap = document.getElementById('thumbWrap');
+    const thumbPreview = document.getElementById('thumbPreview');
+    const thumbMeta = document.getElementById('thumbMeta');
+    const chipClassic = document.getElementById('chipClassic');
+    const chipImage = document.getElementById('chipImage');
+    const moduleClassicPane = document.getElementById('moduleClassicPane');
+    const moduleImagePane = document.getElementById('moduleImagePane');
+    
+    // Estado da aplicação
+    let modelosCache = [];
+    let lastObjectUrl = '';
+    let previewInFlight = null;
+    let imageInputDataUrl = '';
+    let activeModule = 'classic';
+    let thumbObjectUrl = '';
+
+    
+    function cleanFontFamily(s) {
+      const v = String(s || '').trim();
+      if (!v) return '';
+      if (v.length > 80) return v.slice(0, 80);
+      return v.replace(/^["']|["']$/g, '');
+    }
+
+    function extractGoogleFontFamily(code) {
+      const text = String(code || '');
+      // Exemplos:
+      // <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+      // @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+      const m = text.match(/family=([^:&"'()\\s]+)/i);
+      if (!m) return '';
+      return decodeURIComponent(m[1]).replace(/\+/g, ' ').trim();
+    }
+
+    function resolveFont(selectValue, customValue, googleCode) {
+      if (selectValue !== '__custom__') return selectValue;
+      const fromGoogle = extractGoogleFontFamily(googleCode);
+      if (fromGoogle) return fromGoogle;
+      return cleanFontFamily(customValue) || 'Arial';
+    }
+
+    function isDecorative() {
+      return modeloSelect.value === 'letra_decorativa';
+    }
+
+    function setActiveModule(moduleId) {
+      activeModule = moduleId === 'image' ? 'image' : 'classic';
+      const isClassic = activeModule === 'classic';
+      moduleClassicPane.hidden = !isClassic;
+      moduleImagePane.hidden = isClassic;
+      chipClassic.classList.toggle('active', isClassic);
+      chipImage.classList.toggle('active', !isClassic);
+      chipClassic.setAttribute('aria-selected', String(isClassic));
+      chipImage.setAttribute('aria-selected', String(!isClassic));
+      modelMeta.textContent = isClassic ? (modelosCache.find((x) => x.id === modeloSelect.value)?.label || '-') : 'Imagem personalizada';
+      fontMeta.textContent = isClassic
+        ? (resolveFont(
+            isDecorative() ? fonteNomeSelect.value : fonteGeralSelect.value,
+            fonteCustomInput.value,
+            googleFontCodeInput.value
+          ) || '-')
+        : 'N/A';
+    }
+
+    function renderUiByModel() {
+      decorativeFields.hidden = !isDecorative();
+      if (activeModule === 'classic') {
+        const m = modelosCache.find((x) => x.id === modeloSelect.value);
+        modelMeta.textContent = m ? m.label : '-';
+        const fonte = resolveFont(
+          isDecorative() ? fonteNomeSelect.value : fonteGeralSelect.value,
+          fonteCustomInput.value,
+          googleFontCodeInput.value
+        );
+        fontMeta.textContent = fonte || '-';
+      }
+    }
+
+    function basePayload() {
+      return {
+        modelo: modeloSelect.value,
+        nome: nomeInput.value,
+        fonte_geral: resolveFont(fonteGeralSelect.value, fonteCustomInput.value, googleFontCodeInput.value),
+      };
+    }
+
+    function decorativePayload() {
+      return {
+        letra: document.getElementById('letra').value,
+        tema: document.getElementById('tema').value,
+        tamanho_geral: Number(document.getElementById('tamanho_geral').value),
+        espessura_base: Number(document.getElementById('espessura_base').value),
+        profundidade_relevo: Number(document.getElementById('profundidade_relevo').value),
+        pos_nome_x: Number(document.getElementById('pos_nome_x').value),
+        pos_nome_y: Number(document.getElementById('pos_nome_y').value),
+        moldura_ativa: true,
+        margem_moldura: 8,
+        espessura_moldura: 4,
+        raio_moldura: 6,
+        escala_nome: 0.3,
+        fonte_letra: resolveFont(fonteLetraSelect.value, fonteCustomInput.value, googleFontCodeInput.value),
+        fonte_nome: resolveFont(fonteNomeSelect.value, fonteCustomInput.value, googleFontCodeInput.value),
+      };
+    }
+
+    function currentPayload() {
+      const p = basePayload();
+      if (isDecorative()) Object.assign(p, decorativePayload());
+      return p;
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = () => reject(new Error('Falha ao ler arquivo.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function rasterToPngDataUrl(file) {
+      const tempUrl = URL.createObjectURL(file);
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const el = new Image();
+          el.onload = () => resolve(el);
+          el.onerror = () => reject(new Error('Falha ao abrir imagem.'));
+          el.src = tempUrl;
+        });
+        const maxDim = 1024;
+        const ratio = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * ratio));
+        const h = Math.max(1, Math.round(img.height * ratio));
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        return canvas.toDataURL('image/png');
+      } finally {
+        URL.revokeObjectURL(tempUrl);
+      }
+    }
+
+    async function prepareImageInputDataUrl() {
+      const f = imgFile.files && imgFile.files[0];
+      if (!f) throw new Error('Selecione um arquivo de imagem/modelo 2D.');
+
+      const mode = imgMode.value;
+      const lower = (f.name || '').toLowerCase();
+      const isSvg = lower.endsWith('.svg') || f.type === 'image/svg+xml';
+
+      if (mode === 'own2d') {
+        if (!isSvg) throw new Error('No modo "usar meu próprio 2D", envie um arquivo SVG.');
+        return fileToDataUrl(f);
+      }
+
+      if (isSvg) throw new Error('No modo conceitual use png/jpg/webp.');
+      return rasterToPngDataUrl(f);
+    }
+
+    function imagePayload(previewOnly) {
+      return {
+        nome: nomeInput.value || 'modelo',
+        modo: imgMode.value,
+        usar_ia: usarIa.value === 'true',
+        ia_modelo: iaModelo.value,
+        tipo_personalizacao: imgStyle.value,
+        imagem_data_url: imageInputDataUrl,
+        largura_mm: Number(imgWidth.value),
+        profundidade: Number(imgDepth.value),
+        espessura_base: Number(imgBase.value),
+        escala_xy: Number(imgScale.value),
+        pos_x: Number(imgPosX.value),
+        pos_y: Number(imgPosY.value),
+        rot_z: Number(imgRotZ.value),
+        preview_only: previewOnly,
+      };
+    }
+
+    function formatBytes(bytes) {
+      if (!Number.isFinite(bytes) || bytes < 0) return '-';
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    async function fileDimensions(file) {
+      const isSvg = (file.name || '').toLowerCase().endsWith('.svg') || file.type === 'image/svg+xml';
+      if (isSvg) return { width: '-', height: '-' };
+      const url = URL.createObjectURL(file);
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const el = new Image();
+          el.onload = () => resolve(el);
+          el.onerror = () => reject(new Error('Falha ao ler dimensões da imagem.'));
+          el.src = url;
+        });
+        return { width: img.width, height: img.height };
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    async function renderThumbnailForFile(file) {
+      if (!file) {
+        thumbWrap.hidden = true;
+        thumbMeta.innerHTML = '';
+        thumbPreview.removeAttribute('src');
+        return;
+      }
+
+      if (thumbObjectUrl) {
+        URL.revokeObjectURL(thumbObjectUrl);
+        thumbObjectUrl = '';
+      }
+
+      thumbObjectUrl = URL.createObjectURL(file);
+      thumbPreview.src = thumbObjectUrl;
+      thumbWrap.hidden = false;
+
+      const dims = await fileDimensions(file).catch(() => ({ width: '-', height: '-' }));
+      thumbMeta.innerHTML = `
+        <span><strong>Arquivo:</strong> ${file.name}</span>
+        <span><strong>Tamanho:</strong> ${formatBytes(file.size)}</span>
+        <span><strong>Largura:</strong> ${dims.width}px</span>
+        <span><strong>Altura:</strong> ${dims.height}px</span>
+      `;
+    }
+
+    async function carregarModelos() {
+      const res = await fetch('/api/modelos');
+      if (!res.ok) throw new Error('Falha ao carregar modelos.');
+      const data = await res.json();
+      modelosCache = data.modelos || [];
+      modeloSelect.innerHTML = '';
+      for (const m of modelosCache) {
+        const opt = document.createElement('option');
+        opt.value = m.id;
+        opt.textContent = m.label;
+        modeloSelect.appendChild(opt);
+      }
+      if (modelosCache[0]) modeloSelect.value = modelosCache[0].id;
+      renderUiByModel();
+    }
+
+    async function carregarExemplosImagem() {
+      try {
+        const res = await fetch('/api/imagem-stl/exemplos');
+        if (!res.ok) return;
+        const data = await res.json();
+        const exemplos = Array.isArray(data.exemplos) ? data.exemplos : [];
+        imageExamples.innerHTML = '';
+        for (const item of exemplos) {
+          const li = document.createElement('li');
+          li.textContent = item;
+          imageExamples.appendChild(li);
+        }
+      } catch (_) {
+        imageExamples.innerHTML = '';
+      }
+    }
+
+    function updateFontUi() {
+      const anyCustom =
+        fonteGeralSelect.value === '__custom__' ||
+        fonteLetraSelect.value === '__custom__' ||
+        fonteNomeSelect.value === '__custom__';
+      fonteCustomWrap.hidden = !anyCustom;
+      googleFontWrap.hidden = !anyCustom;
+    }
+
+    async function atualizarPreview3d() {
+      erro.hidden = true;
+      btnPreview.disabled = true;
+      previewText.innerHTML = '⏳ Gerando...';
+      
+      try {
+        if (previewInFlight) {
+          previewInFlight.abort();
+          previewInFlight = null;
+        }
+        const abort = new AbortController();
+        previewInFlight = abort;
+
+        const res = await fetch('/api/preview-stl', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(currentPayload()),
+          signal: abort.signal,
+        });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          throw new Error(data.error || 'Falha no preview.');
+        }
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        if (lastObjectUrl) URL.revokeObjectURL(lastObjectUrl);
+        lastObjectUrl = url;
+        await threePreviewLoadStl(url);
+        renderUiByModel();
+      } catch (e) {
+        if (e?.name !== 'AbortError') {
+          erro.textContent = e.message || String(e);
+          erro.hidden = false;
+        }
+      } finally {
+        previewInFlight = null;
+        btnPreview.disabled = false;
+        previewText.innerHTML = '🔄 Atualizar Preview';
+      }
+    }
+
+    async function baixarStl() {
+      erro.hidden = true;
+      btnDownload.disabled = true;
+      downloadText.innerHTML = '⏳ Gerando STL...';
+      
+      try {
+        const res = await fetch('/api/gerar-stl', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(currentPayload()),
+        });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          throw new Error(data.error || 'Falha ao gerar STL.');
+        }
+        const blob = await res.blob();
+        const cd = res.headers.get('Content-Disposition') || '';
+        const m = cd.match(/filename\*=UTF-8''([^;]+)|filename="([^"]+)"/i);
+        let fname = 'modelo.stl';
+        if (m) fname = decodeURIComponent(m[1] || m[2] || fname);
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = fname;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      } catch (e) {
+        erro.textContent = e.message || String(e);
+        erro.hidden = false;
+      } finally {
+        btnDownload.disabled = false;
+        downloadText.innerHTML = '⬇️ Baixar STL';
+      }
+    }
+
+    async function gerarImagemStl(previewOnly) {
+      erro.hidden = true;
+      const btn = previewOnly ? btnImagePreview : btnImageDownload;
+      const original = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = previewOnly ? '⏳ Gerando preview...' : '⏳ Gerando STL...';
+
+      try {
+        imageInputDataUrl = await prepareImageInputDataUrl();
+        const res = await fetch('/api/imagem-stl', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(imagePayload(previewOnly)),
+        });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          throw new Error(data.error || 'Falha ao gerar STL a partir da imagem.');
+        }
+
+        const blob = await res.blob();
+        if (previewOnly) {
+          const url = URL.createObjectURL(blob);
+          if (lastObjectUrl) URL.revokeObjectURL(lastObjectUrl);
+          lastObjectUrl = url;
+          await threePreviewLoadStl(url);
+        } else {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `imagem-conceitual-${(nomeInput.value || 'modelo').trim() || 'modelo'}.stl`;
+          a.click();
+          URL.revokeObjectURL(a.href);
+        }
+      } catch (e) {
+        erro.textContent = e.message || String(e);
+        erro.hidden = false;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = original;
+      }
+    }
+
+    function debounce(fn, waitMs) {
+      let t = null;
+      return (...args) => {
+        if (t) clearTimeout(t);
+        t = setTimeout(() => fn(...args), waitMs);
+      };
+    }
+
+    // Preview 3D (Three.js)
+    let three = null;
+    let renderer = null;
+    let scene = null;
+    let camera = null;
+    let controls = null;
+    let meshGroup = null;
+    let currentMesh = null;
+    let currentEdges = null;
+
+    async function setupThreePreview() {
+      if (three) return;
+      const THREE = await import('three');
+      const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+      const { STLLoader } = await import('three/addons/loaders/STLLoader.js');
+      three = { THREE, OrbitControls, STLLoader };
+
+      scene = new THREE.Scene();
+
+      camera = new THREE.PerspectiveCamera(45, 1, 0.1, 5000);
+      camera.position.set(180, 130, 180);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: false });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.0;
+
+      preview3d.innerHTML = `<div class="preview-3d-overlay">Arraste para girar • Scroll para zoom</div>`;
+      preview3d.appendChild(renderer.domElement);
+
+      controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.08;
+      controls.rotateSpeed = 0.6;
+      controls.zoomSpeed = 0.9;
+      controls.panSpeed = 0.6;
+
+      // Luzes para ler o relevo e contornos
+      const hemi = new THREE.HemisphereLight(0xffffff, 0x1a2332, 0.9);
+      scene.add(hemi);
+      const key = new THREE.DirectionalLight(0xffffff, 1.2);
+      key.position.set(250, 350, 180);
+      scene.add(key);
+      const fill = new THREE.DirectionalLight(0xffffff, 0.45);
+      fill.position.set(-180, 120, -220);
+      scene.add(fill);
+
+      meshGroup = new THREE.Group();
+      scene.add(meshGroup);
+
+      const grid = new THREE.GridHelper(260, 26, 0x2a3f5f, 0x1f2a3a);
+      grid.position.y = -0.01;
+      grid.material.transparent = true;
+      grid.material.opacity = 0.55;
+      scene.add(grid);
+
+      const tick = () => {
+        controls.update();
+        renderer.render(scene, camera);
+        requestAnimationFrame(tick);
+      };
+      tick();
+
+      const onResize = () => {
+        const r = preview3d.getBoundingClientRect();
+        const w = Math.max(1, Math.floor(r.width));
+        const h = Math.max(1, Math.floor(r.height));
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      };
+      window.addEventListener('resize', onResize);
+      onResize();
+    }
+
+    async function threePreviewLoadStl(objectUrl) {
+      await setupThreePreview();
+      const { THREE, STLLoader } = three;
+
+      // Limpar mesh anterior
+      if (currentMesh) {
+        meshGroup.remove(currentMesh);
+        currentMesh.geometry?.dispose?.();
+        currentMesh.material?.dispose?.();
+        currentMesh = null;
+      }
+      if (currentEdges) {
+        meshGroup.remove(currentEdges);
+        currentEdges.geometry?.dispose?.();
+        currentEdges.material?.dispose?.();
+        currentEdges = null;
+      }
+
+      const loader = new STLLoader();
+      const geom = await new Promise((resolve, reject) => {
+        loader.load(
+          objectUrl,
+          (g) => resolve(g),
+          undefined,
+          (err) => reject(err || new Error('Falha ao ler STL.'))
+        );
+      });
+
+      geom.computeVertexNormals();
+      geom.center();
+
+      // Ajustar escala/câmera de forma robusta
+      geom.computeBoundingBox();
+      const bb = geom.boundingBox;
+      const size = new THREE.Vector3();
+      bb.getSize(size);
+      const maxDim = Math.max(size.x, size.y, size.z) || 1;
+
+      const material = new THREE.MeshStandardMaterial({
+        color: 0x9ca3af, // cinza fixo
+        metalness: 0.05,
+        roughness: 0.9,
+      });
+
+      currentMesh = new THREE.Mesh(geom, material);
+      currentMesh.castShadow = false;
+      currentMesh.receiveShadow = false;
+      meshGroup.add(currentMesh);
+
+      const edgesGeom = new THREE.EdgesGeometry(geom, 28);
+      const edgesMat = new THREE.LineBasicMaterial({ color: 0x111827, transparent: true, opacity: 0.85 });
+      currentEdges = new THREE.LineSegments(edgesGeom, edgesMat);
+      meshGroup.add(currentEdges);
+
+      // Reposicionar câmera para caber o objeto
+      const dist = maxDim * 1.55;
+      camera.position.set(dist, dist * 0.85, dist);
+      controls.target.set(0, 0, 0);
+      controls.update();
+    }
+
+    // Inicialização
+    async function init() {
+      try {
+        // Carregar dados
+        await carregarModelos();
+        await carregarExemplosImagem();
+        updateFontUi();
+        setActiveModule('classic');
+        imgMode.dispatchEvent(new Event('change'));
+        
+        // Gerar preview inicial
+        await atualizarPreview3d();
+        
+      } catch (e) {
+        erro.textContent = e.message || String(e);
+        erro.hidden = false;
+      }
+    }
+
+    // Event listeners
+    modeloSelect.addEventListener('change', () => {
+      renderUiByModel();
+      if (activeModule === 'classic') atualizarPreview3d();
+    });
+    
+    const atualizarPreview3dDebounced = debounce(() => {
+      if (activeModule === 'classic' && nomeInput.value.trim()) atualizarPreview3d();
+    }, 450);
+
+    nomeInput.addEventListener('input', atualizarPreview3dDebounced);
+    
+    fonteGeralSelect.addEventListener('change', () => {
+      updateFontUi();
+      renderUiByModel();
+      if (activeModule === 'classic') atualizarPreview3d();
+    });
+    
+    fonteLetraSelect.addEventListener('change', () => {
+      updateFontUi();
+      renderUiByModel();
+      if (activeModule === 'classic') atualizarPreview3d();
+    });
+    
+    fonteNomeSelect.addEventListener('change', () => {
+      updateFontUi();
+      renderUiByModel();
+      if (activeModule === 'classic') atualizarPreview3d();
+    });
+
+    fonteCustomInput.addEventListener('input', atualizarPreview3dDebounced);
+    googleFontCodeInput.addEventListener('input', () => {
+      // se a pessoa colar um código, preenche automaticamente o nome da família
+      const fam = extractGoogleFontFamily(googleFontCodeInput.value);
+      if (fam) fonteCustomInput.value = fam;
+      if (activeModule === 'classic') atualizarPreview3dDebounced();
+    });
+    
+    // Auto-update para campos decorativos
+    const decorativeInputs = ['letra', 'tema', 'tamanho_geral', 'espessura_base', 'profundidade_relevo', 'pos_nome_x', 'pos_nome_y'];
+    decorativeInputs.forEach(id => {
+      const element = document.getElementById(id);
+      if (element) {
+        element.addEventListener('change', () => {
+          if (activeModule === 'classic') atualizarPreview3d();
+        });
+        element.addEventListener('input', atualizarPreview3dDebounced);
+      }
+    });
+
+    chipClassic.addEventListener('click', async () => {
+      setActiveModule('classic');
+      if (nomeInput.value.trim()) await atualizarPreview3d();
+    });
+    chipImage.addEventListener('click', () => {
+      setActiveModule('image');
+    });
+    imgMode.addEventListener('change', () => {
+      const own2d = imgMode.value === 'own2d';
+      if (own2d) {
+        usarIa.value = 'false';
+      }
+      usarIa.disabled = own2d;
+      iaModelo.disabled = own2d || usarIa.value !== 'true';
+    });
+    usarIa.addEventListener('change', () => {
+      iaModelo.disabled = usarIa.value !== 'true' || imgMode.value === 'own2d';
+    });
+
+    
+    btnPreview.addEventListener('click', atualizarPreview3d);
+    btnImagePreview.addEventListener('click', () => gerarImagemStl(true));
+    btnImageDownload.addEventListener('click', () => gerarImagemStl(false));
+    imgFile.addEventListener('change', async () => {
+      const f = imgFile.files && imgFile.files[0];
+      await renderThumbnailForFile(f || null);
+    });
+    
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (activeModule === 'classic') baixarStl();
+    });
+
+    // Iniciar aplicação
+    init();
+  </script>
+</body>
+</html>

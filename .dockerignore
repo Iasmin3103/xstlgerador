@@ -1,0 +1,10 @@
+node_modules
+npm-debug.log
+outputs
+.git
+.DS_Store
+*.stl
+*.png
+*.scad
+!.gitignore
+!.dockerignore
